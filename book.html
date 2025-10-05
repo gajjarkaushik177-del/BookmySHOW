@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="movie-booking-page">
+
+<h1>Book: {{ movie.title }}</h1>
+
+<div class="movie-booking-layout">
+
+<div class="movie-details-side">
+<img class="movie-poster-large" src="{{ url_for('static', filename='images/' ~ movie.image) }}" alt="{{ movie.title }}">
+
+<div class="movie-info-block">
+<h2>Screening Details</h2>
+<p class="description">{{ movie.desc }}</p>
+<p><strong>Price per Seat:</strong> <span class="price">₹{{ movie.price }}</span></p>
+<p><strong>Available Seats:</strong> <span class="seats-count">{{ movie.available_seats }}</span></p>
+</div>
+</div>
+
+<div class="booking-form-side">
+<h2>Confirm Your Seats</h2>
+<form method="POST">
+<label for="name">Full Name:</label>
+<input type="text" id="name" name="name" required><br>
+
+<label for="email">Email:</label>
+<input type="email" id="email" name="email" required><br>
+
+<label for="seats">Number of Seats (Max 10):</label>
+<input type="number" id="seats" name="seats" min="1" max="10" value="1" required><br>
+
+<button type="submit">Confirm Booking</button>
+</form>
+
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+<ul>
+{% for msg in messages %}
+<li>{{ msg }}</li>
+{% endfor %}
+</ul>
+{% endif %}
+{% endwith %}
+</div>
+</div>
+</div>
+{% endblock %}

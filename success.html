@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="success-container">
+<div class="success-header">
+
+<span class="success-icon">&#10003;</span> 
+<h1>Booking Confirmed!</h1>
+<p>Your tickets have been successfully reserved.</p>
+</div>
+
+<div class="success-card">
+<h2>{{ movie.title }}</h2>
+
+<div class="booking-summary">
+<div class="summary-item">
+<span class="label">Booked by:</span>
+<span class="value">{{ booking.name }}</span>
+</div>
+<div class="summary-item">
+<span class="label">Email Address:</span>
+<span class="value">{{ booking.email }}</span>
+</div>
+<div class="summary-item">
+<span class="label">Seats Reserved:</span>
+<span class="value seats-booked">{{ booking.seats }}</span>
+</div>
+<div class="summary-item total-price">
+<span class="label">Total Price Paid:</span>
+<span class="value price-paid">₹{{ booking.total_price }}</span>
+</div>
+</div>
+</div>
+
+<a href="{{ url_for('home') }}" class="back-home-button">Back to Home</a>
+</div>
+{% endblock %}

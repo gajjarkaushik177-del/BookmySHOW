@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Movie Booking - Home</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<h1>BookMyshow</h1>
+
+<div class="movie-list">
+{% for movie in movies %}
+<div class="movie-card">
+<h2>{{ movie.title }}</h2>
+<p>{{ movie.desc }}</p>
+<p>Price: ₹{{ movie.price }}</p>
+<p>Available Seats: {{ movie.available_seats }}</p>
+<img src="{{ url_for('static', filename='images/' ~ movie.image) }}" alt="{{ movie.title }}">
+<a href="{{ url_for('book', movie_id=movie.id) }}">Book Now</a>
+</div>
+{% endfor %}
+</div>
+</body>
+</html>
